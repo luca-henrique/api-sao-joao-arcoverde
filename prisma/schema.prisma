@@ -1,0 +1,94 @@
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Address {
+  id           Int      @id @default(autoincrement())
+  zipCode      String
+  street       String
+  neighborhood String
+  number       Int
+  reference    String
+  complement   String
+  hosting      Hosting? @relation
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+
+model File {
+  id          Int      @id @default(autoincrement())
+  
+  title       String
+  description String
+  fileUrl     String
+  isCover     Boolean @default(false)
+
+
+  hostingId Int?
+  hosting   Hosting? @relation(fields: [hostingId], references: [id])
+
+  galleryId Int?
+  gallery   Gallery? @relation(fields: [galleryId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Gallery {
+  id          Int      @id @default(autoincrement())
+  title String
+  description String
+  cover String?
+  slug String
+
+  date        DateTime
+
+  files       File[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum HostingType {
+  HOUSE
+  APARTMENT
+  HOTEL
+  GUESTHOUSE
+}
+
+model Hosting {
+  id             Int         @id @default(autoincrement())
+  name           String
+  owner          String
+  hostingType    HostingType
+  dailyPrice     Float
+  phone          String      @db.VarChar(20)
+  characteristic String[]
+
+  files File[]
+
+  addressId Int     @unique
+  address   Address @relation(fields: [addressId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model User {
+  id       Int    @id @default(autoincrement())
+  name     String
+  email    String @unique @db.VarChar(255)
+  password String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

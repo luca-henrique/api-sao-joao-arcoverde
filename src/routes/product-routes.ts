@@ -1,6 +1,5 @@
-import express, { NextFunction } from 'express';
 
-import { Request, Response } from 'express';
+import express,{ Request, Response,NextFunction } from 'express';
 import { CreateProductController } from '../controllers/product/create-product.controller';
 import { CreateProductUseCase } from '../use-cases/create-product.usecase';
 import { ProductRepository } from '../repositories/product-repository';
