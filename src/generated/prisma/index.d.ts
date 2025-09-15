@@ -3690,6 +3690,7 @@ export namespace Prisma {
     description: string | null
     cover: string | null
     slug: string | null
+    location: string | null
     date: Date | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -3701,6 +3702,7 @@ export namespace Prisma {
     description: string | null
     cover: string | null
     slug: string | null
+    location: string | null
     date: Date | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -3712,6 +3714,7 @@ export namespace Prisma {
     description: number
     cover: number
     slug: number
+    location: number
     date: number
     createdAt: number
     updatedAt: number
@@ -3733,6 +3736,7 @@ export namespace Prisma {
     description?: true
     cover?: true
     slug?: true
+    location?: true
     date?: true
     createdAt?: true
     updatedAt?: true
@@ -3744,6 +3748,7 @@ export namespace Prisma {
     description?: true
     cover?: true
     slug?: true
+    location?: true
     date?: true
     createdAt?: true
     updatedAt?: true
@@ -3755,6 +3760,7 @@ export namespace Prisma {
     description?: true
     cover?: true
     slug?: true
+    location?: true
     date?: true
     createdAt?: true
     updatedAt?: true
@@ -3853,6 +3859,7 @@ export namespace Prisma {
     description: string
     cover: string | null
     slug: string
+    location: string
     date: Date
     createdAt: Date
     updatedAt: Date
@@ -3883,6 +3890,7 @@ export namespace Prisma {
     description?: boolean
     cover?: boolean
     slug?: boolean
+    location?: boolean
     date?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -3896,6 +3904,7 @@ export namespace Prisma {
     description?: boolean
     cover?: boolean
     slug?: boolean
+    location?: boolean
     date?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -3907,6 +3916,7 @@ export namespace Prisma {
     description?: boolean
     cover?: boolean
     slug?: boolean
+    location?: boolean
     date?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -3918,12 +3928,13 @@ export namespace Prisma {
     description?: boolean
     cover?: boolean
     slug?: boolean
+    location?: boolean
     date?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type GalleryOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "description" | "cover" | "slug" | "date" | "createdAt" | "updatedAt", ExtArgs["result"]["gallery"]>
+  export type GalleryOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "description" | "cover" | "slug" | "location" | "date" | "createdAt" | "updatedAt", ExtArgs["result"]["gallery"]>
   export type GalleryInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     files?: boolean | Gallery$filesArgs<ExtArgs>
     _count?: boolean | GalleryCountOutputTypeDefaultArgs<ExtArgs>
@@ -3942,6 +3953,7 @@ export namespace Prisma {
       description: string
       cover: string | null
       slug: string
+      location: string
       date: Date
       createdAt: Date
       updatedAt: Date
@@ -4374,6 +4386,7 @@ export namespace Prisma {
     readonly description: FieldRef<"Gallery", 'String'>
     readonly cover: FieldRef<"Gallery", 'String'>
     readonly slug: FieldRef<"Gallery", 'String'>
+    readonly location: FieldRef<"Gallery", 'String'>
     readonly date: FieldRef<"Gallery", 'DateTime'>
     readonly createdAt: FieldRef<"Gallery", 'DateTime'>
     readonly updatedAt: FieldRef<"Gallery", 'DateTime'>
@@ -7090,6 +7103,7 @@ export namespace Prisma {
     description: 'description',
     cover: 'cover',
     slug: 'slug',
+    location: 'location',
     date: 'date',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
@@ -7401,6 +7415,7 @@ export namespace Prisma {
     description?: StringFilter<"Gallery"> | string
     cover?: StringNullableFilter<"Gallery"> | string | null
     slug?: StringFilter<"Gallery"> | string
+    location?: StringFilter<"Gallery"> | string
     date?: DateTimeFilter<"Gallery"> | Date | string
     createdAt?: DateTimeFilter<"Gallery"> | Date | string
     updatedAt?: DateTimeFilter<"Gallery"> | Date | string
@@ -7413,6 +7428,7 @@ export namespace Prisma {
     description?: SortOrder
     cover?: SortOrderInput | SortOrder
     slug?: SortOrder
+    location?: SortOrder
     date?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -7421,18 +7437,19 @@ export namespace Prisma {
 
   export type GalleryWhereUniqueInput = Prisma.AtLeast<{
     id?: number
+    slug?: string
     AND?: GalleryWhereInput | GalleryWhereInput[]
     OR?: GalleryWhereInput[]
     NOT?: GalleryWhereInput | GalleryWhereInput[]
     title?: StringFilter<"Gallery"> | string
     description?: StringFilter<"Gallery"> | string
     cover?: StringNullableFilter<"Gallery"> | string | null
-    slug?: StringFilter<"Gallery"> | string
+    location?: StringFilter<"Gallery"> | string
     date?: DateTimeFilter<"Gallery"> | Date | string
     createdAt?: DateTimeFilter<"Gallery"> | Date | string
     updatedAt?: DateTimeFilter<"Gallery"> | Date | string
     files?: FileListRelationFilter
-  }, "id">
+  }, "id" | "slug">
 
   export type GalleryOrderByWithAggregationInput = {
     id?: SortOrder
@@ -7440,6 +7457,7 @@ export namespace Prisma {
     description?: SortOrder
     cover?: SortOrderInput | SortOrder
     slug?: SortOrder
+    location?: SortOrder
     date?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -7459,6 +7477,7 @@ export namespace Prisma {
     description?: StringWithAggregatesFilter<"Gallery"> | string
     cover?: StringNullableWithAggregatesFilter<"Gallery"> | string | null
     slug?: StringWithAggregatesFilter<"Gallery"> | string
+    location?: StringWithAggregatesFilter<"Gallery"> | string
     date?: DateTimeWithAggregatesFilter<"Gallery"> | Date | string
     createdAt?: DateTimeWithAggregatesFilter<"Gallery"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Gallery"> | Date | string
@@ -7777,6 +7796,7 @@ export namespace Prisma {
     description: string
     cover?: string | null
     slug: string
+    location: string
     date: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -7789,6 +7809,7 @@ export namespace Prisma {
     description: string
     cover?: string | null
     slug: string
+    location: string
     date: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -7800,6 +7821,7 @@ export namespace Prisma {
     description?: StringFieldUpdateOperationsInput | string
     cover?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    location?: StringFieldUpdateOperationsInput | string
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -7812,6 +7834,7 @@ export namespace Prisma {
     description?: StringFieldUpdateOperationsInput | string
     cover?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    location?: StringFieldUpdateOperationsInput | string
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -7824,6 +7847,7 @@ export namespace Prisma {
     description: string
     cover?: string | null
     slug: string
+    location: string
     date: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -7834,6 +7858,7 @@ export namespace Prisma {
     description?: StringFieldUpdateOperationsInput | string
     cover?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    location?: StringFieldUpdateOperationsInput | string
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -7845,6 +7870,7 @@ export namespace Prisma {
     description?: StringFieldUpdateOperationsInput | string
     cover?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    location?: StringFieldUpdateOperationsInput | string
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -8266,6 +8292,7 @@ export namespace Prisma {
     description?: SortOrder
     cover?: SortOrder
     slug?: SortOrder
+    location?: SortOrder
     date?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -8281,6 +8308,7 @@ export namespace Prisma {
     description?: SortOrder
     cover?: SortOrder
     slug?: SortOrder
+    location?: SortOrder
     date?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -8292,6 +8320,7 @@ export namespace Prisma {
     description?: SortOrder
     cover?: SortOrder
     slug?: SortOrder
+    location?: SortOrder
     date?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -8985,6 +9014,7 @@ export namespace Prisma {
     description: string
     cover?: string | null
     slug: string
+    location: string
     date: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -8996,6 +9026,7 @@ export namespace Prisma {
     description: string
     cover?: string | null
     slug: string
+    location: string
     date: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -9058,6 +9089,7 @@ export namespace Prisma {
     description?: StringFieldUpdateOperationsInput | string
     cover?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    location?: StringFieldUpdateOperationsInput | string
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -9069,6 +9101,7 @@ export namespace Prisma {
     description?: StringFieldUpdateOperationsInput | string
     cover?: NullableStringFieldUpdateOperationsInput | string | null
     slug?: StringFieldUpdateOperationsInput | string
+    location?: StringFieldUpdateOperationsInput | string
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string

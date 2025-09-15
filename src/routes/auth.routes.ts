@@ -1,4 +1,4 @@
-import express,{ Request, Response,NextFunction } from 'express';
+import express from 'express';
 import { prisma } from '../../prisma/prisma-client';
 import bcrypt from 'bcryptjs';
 const router = express.Router();
@@ -93,5 +93,4 @@ router.get('/user', authMiddleware, async (req, res) => {
   });
 });
 
-
-export default router
+export default router;

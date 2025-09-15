@@ -96,14 +96,24 @@ router.put('/file/:id', upload.single('file'), async (req, res) => {
     fileUrl = `${req.protocol}://${req.get('host')}/uploads/${req.file.filename}`;
   }
 
+  if (isCover === true) {
+    await prisma.file.updateMany({
+      where: {
+        galleryId: file.galleryId,
+        id: { not: id },
+        isCover: true,
+      },
+      data: { isCover: false },
+    });
+  }
+
   const updatedFile = await prisma.file.update({
     where: { id },
     data: {
       description,
-      date,
       title,
-      isCover: isCover === 'true', // Converte string para booleano
-      fileUrl, // Atualiza o campo fileUrl se necessário
+      isCover: isCover === 'true',
+      fileUrl,
     },
   });
 

@@ -150,6 +150,7 @@ exports.Prisma.GalleryScalarFieldEnum = {
   description: 'description',
   cover: 'cover',
   slug: 'slug',
+  location: 'location',
   date: 'date',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'

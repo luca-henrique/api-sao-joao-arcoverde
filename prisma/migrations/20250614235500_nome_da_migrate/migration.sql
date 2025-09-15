@@ -19,9 +19,10 @@ CREATE TABLE "Address" (
 -- CreateTable
 CREATE TABLE "File" (
     "id" SERIAL NOT NULL,
+    "title" TEXT NOT NULL,
     "description" TEXT NOT NULL,
     "fileUrl" TEXT NOT NULL,
-    "date" TIMESTAMP(3) NOT NULL,
+    "isCover" BOOLEAN NOT NULL DEFAULT false,
     "hostingId" INTEGER,
     "galleryId" INTEGER,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -33,7 +34,11 @@ CREATE TABLE "File" (
 -- CreateTable
 CREATE TABLE "Gallery" (
     "id" SERIAL NOT NULL,
+    "title" TEXT NOT NULL,
     "description" TEXT NOT NULL,
+    "cover" TEXT,
+    "slug" TEXT NOT NULL,
+    "location" TEXT NOT NULL,
     "date" TIMESTAMP(3) NOT NULL,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
@@ -68,6 +73,9 @@ CREATE TABLE "User" (
 
     CONSTRAINT "User_pkey" PRIMARY KEY ("id")
 );
+
+-- CreateIndex
+CREATE UNIQUE INDEX "Gallery_slug_key" ON "Gallery"("slug");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "Hosting_addressId_key" ON "Hosting"("addressId");

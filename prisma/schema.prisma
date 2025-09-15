@@ -48,7 +48,9 @@ model Gallery {
   title String
   description String
   cover String?
-  slug String
+  slug String @unique
+
+  location String
 
   date        DateTime
 

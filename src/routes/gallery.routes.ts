@@ -6,7 +6,6 @@ import fs from 'fs';
 
 const router = express.Router();
 
-
 //addFileGaleryById
 router.post('/gallery/:id/file', upload.array('file'), async (req, res) => {
   const galleryId = parseInt(req.params.id);
@@ -125,23 +124,27 @@ router.get('/gallery', async (req, res) => {
 router.delete('/gallery/:id', async (req, res) => {
   const galleryId = parseInt(req.params.id);
 
-
   const files = await prisma.file.findMany({
-    where: { galleryId }
+    where: { galleryId },
   });
 
   for (const file of files) {
-    const filePath = path.join(__dirname, '..', 'uploads', path.basename(file.fileUrl));
+    const filePath = path.join(
+      __dirname,
+      '..',
+      'uploads',
+      path.basename(file.fileUrl)
+    );
     if (fs.existsSync(filePath)) {
       fs.unlinkSync(filePath);
     }
   }
 
-   await prisma.file.deleteMany({
-    where: { galleryId }
+  await prisma.file.deleteMany({
+    where: { galleryId },
   });
 
-  const gallery = await prisma.gallery.delete({where:{id: galleryId}});
+  const gallery = await prisma.gallery.delete({ where: { id: galleryId } });
 
   if (!gallery) {
     return res.status(404).json({ error: 'Galeria não encontrada' });
@@ -149,48 +152,54 @@ router.delete('/gallery/:id', async (req, res) => {
 
   return res.json({
     data: gallery,
-    message: "Galeria e arquivos removidos com sucesso"
+    message: 'Galeria e arquivos removidos com sucesso',
   });
 });
 
 router.post('/gallery', async (req, res) => {
-  const {title,description,date, slug} = req.body
+  const { title, description, date, slug, location } = req.body;
 
   const gallery = await prisma.gallery.create({
-    data:{
-      title,description,date,slug
-    }
+    data: {
+      title,
+      description,
+      date,
+      slug,
+      location,
+    },
   });
 
   return res.json({
-   ...gallery,
-    
+    ...gallery,
   });
 });
 
 router.put('/gallery/:id', async (req, res) => {
-  const {title,description,date, slug} = req.body
- const galleryId = parseInt(req.params.id);
+  const { title, description, date, slug, location } = req.body;
+  const galleryId = parseInt(req.params.id);
 
   const existingGallery = await prisma.gallery.findUnique({
     where: { id: galleryId },
   });
-  
+
   if (!existingGallery) {
     return res.status(404).json({ error: 'Galeria não encontrada' });
   }
 
   const gallery = await prisma.gallery.update({
     where: { id: galleryId },
-    data:{
-      title,description,date,slug
-    }
+    data: {
+      title,
+      description,
+      date,
+      slug,
+      location,
+    },
   });
 
   return res.json({
-   ...gallery,
-    
+    ...gallery,
   });
 });
 
-export default router
+export default router;
